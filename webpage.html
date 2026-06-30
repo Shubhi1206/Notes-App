@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+        body{
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+        .container{
+            width:450px;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 15px rgba(0,0,0,0.2);
+        }
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+            color:#333;
+        }
+        textarea{
+            width:100%;
+            height:120px;
+            resize:none;
+            padding:10px;
+            font-size:16px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            outline:none;
+        }
+        #addBtn{
+            width:100%;
+            margin-top:15px;
+            padding:12px;
+            border:none;
+            border-radius:6px;
+            background:#007bff;
+            color:white;
+            font-size:17px;
+            cursor:pointer;
+        }
+        #addBtn:hover{
+            background:#0056b3;
+        }
+        .notesContainer{
+            margin-top:20px;
+        }
+        .note{
+            background:#fff8c4;
+            padding:12px;
+            border-radius:8px;
+            margin-bottom:15px;
+            position:relative;
+            word-wrap:break-word;
+            box-shadow:0 2px 6px rgba(0,0,0,0.15);
+        }
+        .note p{
+            margin-bottom:10px;
+        }
+        .deleteBtn{
+            background:red;
+            color:white;
+            border:none;
+            padding:8px 12px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+        .deleteBtn:hover{
+            background:darkred;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Notes App</h1>
+    <div class="input-area">
+        <textarea
+            id="noteInput"
+            placeholder="Write your note here..."></textarea>
+        <button id="addBtn">Add Note</button>
+    </div>
+    <div id="notesContainer" class="notesContainer"></div>
+</div>
+<script>
+const addBtn = document.getElementById("addBtn");
+const noteInput = document.getElementById("noteInput");
+const notesContainer = document.getElementById("notesContainer");
+let notes = JSON.parse(localStorage.getItem("notes")) || [];
+displayNotes();
+addBtn.addEventListener("click", function () {
+    let noteText = noteInput.value.trim();
+    if(noteText === ""){
+        alert("Please write a note!");
+        return;
+    }
+    notes.push(noteText);
+    localStorage.setItem("notes", JSON.stringify(notes));
+    noteInput.value = "";
+    displayNotes();
+});
+function displayNotes(){
+    notesContainer.innerHTML = "";
+    notes.forEach(function(note,index){
+        let noteDiv = document.createElement("div");
+        noteDiv.className = "note";
+        noteDiv.innerHTML = `
+            <p>${note}</p>
+            <button class="deleteBtn" onclick="deleteNote(${index})">
+                Delete
+            </button>
+        `;
+        notesContainer.appendChild(noteDiv);
+    });
+}
+function deleteNote(index){
+    notes.splice(index,1);
+    localStorage.setItem("notes", JSON.stringify(notes));
+    displayNotes();
+}
+</script>
+</body>
+</html>
